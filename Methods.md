@@ -34,7 +34,7 @@ Parameters:
 parameter | type
 ----------|-----
 tbl       | table
-value     | table
+value     | any
 
 Returns: boolean
 
