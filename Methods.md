@@ -1,3 +1,6 @@
+## Notes
+Keep in mind that this wiki is W.I.P. (Work In Progress), meaning not all additional methods documented in this page at the moment.
+
 ### `table.count`
 Returns the total number of the element in a table.
 
@@ -13,7 +16,7 @@ Example:
 table.count({'bunch', 'of', 'string'}) --> 3
 ```
 
-### `table.deepcount`
+### `table.deepCount`
 Returns the total number of the element in a table recursively.
 
 Parameters:
@@ -25,7 +28,7 @@ Returns: number
 
 Example:
 ```lua
-table.count({'bunch', 'of', 'string', {'and', 'even', 'more', 'string'}}) --> 7
+table.deepCount({'bunch', 'of', 'string', {'and', 'even', 'more', 'string'}}) --> 7
 ```
 
 ### `table.includes`
@@ -118,7 +121,7 @@ table.isDictionary({1, 9, 8, 7}) --> false
 table.isDictionary({something = 'Astley'}) --> true
 ```
 
-## `table.copy`
+### `table.copy`
 Returns a new copy of the table, one layer deep.
 
 Parameters:
@@ -134,4 +137,65 @@ local original = {'Itadori Yuuji', 'Nobara Kugisaki'}
 local duplicate = table.copy(original)
 table.insert(duplicate, 'Ryomen Sukuna')
 print(original, duplicate) --> {'Itadori Yuuji', 'Nobara Kugisaki'} {'Itadori Yuuji', 'Nobara Kugisaki', 'Ryomen Sukuna'}
+```
+
+### `table.deepCopy`
+Returns a copy of table, recursively. If a table is encountered, it is recursively deep-copied. Metatables are not copied.
+
+Parameters:
+parameter | type
+----------|-----
+tbl       | table
+
+Returns: table
+
+Example:
+```lua
+local data = {
+    Cash = 69,
+    Gems = 420,
+    Inventory = {
+        'very cool item #1',
+        'very cool item #2'
+    }
+}
+local duplicate = table.deepCopy(data)
+duplicate.Cash = 100
+duplicate.Gems = 500
+table.insert(data.Inventory, 'epic item')
+
+print(data) --> { Cash = 69, Gems = 420, Inventory = { 'very cool item #1', 'very cool item #1' } }
+print(duplicate) --> { Cash = 100, Gems = 500, Inventory = { 'very cool item #1', 'very cool item #1', 'epic item' } }
+```
+
+### `table.reverse`
+Reverses the element of an array-like table in place.
+
+Parameters:
+parameter | type
+----------|-----
+tbl       | table
+
+Returns: nil
+
+Example: ```lua
+local array = {1, 2, 3, 4, 5}
+table.reverse(array)
+print(array) --> {5, 4, 3, 2, 1}
+```
+
+### `table.reversed`
+Returns a copy of an array-like table with its element in reverse order. The original remains unchanged.
+
+Parameters:
+parameter | type
+----------|-----
+tbl       | table
+
+Returns: nil
+
+Example: ```lua
+local array = {1, 2, 3, 4, 5}
+local duplicate = table.reversed(array)
+print(array, duplicate) --> {1, 2, 3, 4, 5} {5, 4, 3, 2, 1}
 ```
