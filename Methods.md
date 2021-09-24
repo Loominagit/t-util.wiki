@@ -1,4 +1,4 @@
-### `table.count(tbl)`
+### `table.count`
 Returns the total number of the element in a table.
 
 Parameters:
@@ -13,7 +13,7 @@ Example:
 table.count({'bunch', 'of', 'string'}) --> 3
 ```
 
-### `table.deepcount(tbl)`
+### `table.deepcount`
 Returns the total number of the element in a table recursively.
 
 Parameters:
@@ -28,7 +28,7 @@ Example:
 table.count({'bunch', 'of', 'string', {'and', 'even', 'more', 'string'}}) --> 7
 ```
 
-### `table.includes(tbl, value)`
+### `table.includes`
 Determines whether the table contains a value, returning `true` or `false` as appropriate.
 Parameters:
 parameter | type
