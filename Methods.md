@@ -13,7 +13,7 @@ Returns: number
 
 Example:
 ```lua
-table.count({'bunch', 'of', 'string'}) --> 3
+print(table.count({'bunch', 'of', 'strings'})) --> 3
 ```
 
 ### `table.deepCount`
@@ -28,7 +28,7 @@ Returns: number
 
 Example:
 ```lua
-table.deepCount({'bunch', 'of', 'string', {'and', 'even', 'more', 'string'}}) --> 7
+print(table.deepCount({'bunch', 'of', 'string', {'and', 'even', 'more', 'string'}})) --> 7
 ```
 
 ### `table.includes`
@@ -44,7 +44,7 @@ Returns: boolean
 
 Example:
 ```lua
-table.includes({'Bob', 'Jeff', 'Andrew'}, 'Andrew') --> true
+print(table.includes({'Bob', 'Jeff', 'Andrew'}, 'Andrew')) --> true
 ```
 
 ### `table.has`
@@ -69,7 +69,7 @@ local t = {
         '878973176219', '7287643892364'
     }
 }
-table.has(t, 'data') --> true
+print(table.has(t, 'data')) --> true
 ```
 
 ### `table.isEmpty`
@@ -84,8 +84,8 @@ Returns: boolean
 
 Example:
 ```lua
-table.isEmpty({}) --> true
-table.isEmpty({2, 3, 0, 1}) --> false
+print(table.isEmpty({})) --> true
+print(table.isEmpty({2, 3, 0, 1})) --> false
 ```
 
 ### `table.isArray`
@@ -100,8 +100,8 @@ Returns: boolean
 
 Example:
 ```lua
-table.isArray({1, 2, 3}) --> true
-table.isArray({something = 'Rick'}) --> false
+print(table.isArray({1, 2, 3})) --> true
+print(table.isArray({something = 'Rick'})) --> false
 ```
 
 ### `table.isDictionary`
@@ -117,8 +117,8 @@ Returns: boolean
 
 Example:
 ```lua
-table.isDictionary({1, 9, 8, 7}) --> false
-table.isDictionary({something = 'Astley'}) --> true
+print(table.isDictionary({1, 9, 8, 7})) --> false
+print(table.isDictionary({something = 'Astley'})) --> true
 ```
 
 ### `table.copy`
@@ -136,7 +136,7 @@ Example:
 local original = {'Itadori Yuuji', 'Nobara Kugisaki'}
 local duplicate = table.copy(original)
 table.insert(duplicate, 'Ryomen Sukuna')
-print(original, duplicate) --> {'Itadori Yuuji', 'Nobara Kugisaki'} {'Itadori Yuuji', 'Nobara Kugisaki', 'Ryomen Sukuna'}
+print(duplicate) --> {'Itadori Yuuji', 'Nobara Kugisaki', 'Ryomen Sukuna'}
 ```
 
 ### `table.deepCopy`
@@ -164,7 +164,6 @@ duplicate.Cash = 100
 duplicate.Gems = 500
 table.insert(data.Inventory, 'epic item')
 
-print(data) --> { Cash = 69, Gems = 420, Inventory = { 'very cool item #1', 'very cool item #1' } }
 print(duplicate) --> { Cash = 100, Gems = 500, Inventory = { 'very cool item #1', 'very cool item #1', 'epic item' } }
 ```
 
@@ -178,7 +177,8 @@ tbl       | table
 
 Returns: nil
 
-Example: ```lua
+Example:
+```lua
 local array = {1, 2, 3, 4, 5}
 table.reverse(array)
 print(array) --> {5, 4, 3, 2, 1}
@@ -194,8 +194,257 @@ tbl       | table
 
 Returns: nil
 
-Example: ```lua
+Example:
+```lua
 local array = {1, 2, 3, 4, 5}
-local duplicate = table.reversed(array)
-print(array, duplicate) --> {1, 2, 3, 4, 5} {5, 4, 3, 2, 1}
+local reversed = table.reversed(array)
+print(reversed) --> {5, 4, 3, 2, 1}
+```
+
+### `table.keys`
+Returns a new array-like table where all of its values are the keys of the original table.
+
+Parameters:
+parameter | type
+----------|-----
+tbl       | table
+
+Returns: table
+
+Example:
+```lua
+local dict = {
+    Player1 = {10, 300, 40},
+    Player2 = {50, 1000, 30},
+}
+print(table.keys(dict)) --> {'Player1', 'Player2'}
+```
+
+### `table.values`
+Returns a new array-like table where all of its values are the values of the original table.
+
+Parameters:
+parameter | type
+----------|-----
+tbl       | table
+
+Returns: table
+
+Example:
+```lua
+local dict = {
+    Player1 = {10, 300, 40},
+    Player2 = {50, 1000, 30},
+}
+print(table.values(dict)) --> {{10, 300, 40}, {50, 1000, 30}}
+```
+
+### `table.randomIpair`
+Returns a random (index, value) pair from an array-like table.
+
+Parameters:
+parameter | type
+----------|-----
+tbl       | table
+
+Returns: number, any
+
+Example:
+```lua
+local array = {'Samsung', 'ASUS', 'Lenovo', 'HP'}
+print(table.randomIpair(array)) --> 2    ASUS
+```
+
+### `table.randomPair`
+Returns a random (key, value) pair from a table.
+
+Parameters:
+parameter | type
+----------|-----
+tbl       | table
+
+Returns: any, any
+
+Example:
+```lua
+local dict = {
+    Player1 = 'John Wick',
+    Player2 = 'Joe Mama',
+    Player3 = 'Peter Griffin',
+    Player4 = 'Barry',
+}
+print(table.randomPair(array)) --> Player3    Peter Griffin
+```
+
+### `table.sorted`
+Returns a copy of an array-like table sorted using Lua's `table.sort`.
+
+Parameters:
+parameter | type
+----------|-----
+tbl       | table
+
+Returns: table
+
+Example:
+```lua
+local rates = {1, 3, 2, 6, 4, 5, 7, 5, 3}
+local sorted = table.sorted(rates, function(a, b) return a < b end)
+print(sorted) --> {1, 2, 3, 3, 4, 5, 5, 6, 7}
+```
+
+### `table.slice`
+Returns a new array-table that is a slice of the original, defined by the start and stop bounds and the step size.
+Default start, stop, and step values are 1, #tbl, and 1 respectively.
+
+Parameters:
+parameter | type   | optional
+----------|--------|----------
+tbl       | table  |
+start     | number | ✔️
+stop      | number | ✔️
+step      | number | ✔️
+
+Returns: table
+
+Example:
+```lua
+local strings = {'when', 'the', 'imposter', 'is', 'sus'}
+local duplicate = table.slice(strings, 1, 5, 2)
+print(duplicate) --> {'when', 'imposter', 'sus'}
+```
+
+### `table.findValue`
+Iterates through a table until a value satisfies the test function.
+The `value` is returned if one of the value satisfies the test function. Otherwise, `nil` is returned.
+
+Parameters:
+parameter | type     |
+----------|----------|
+tbl       | table    |
+testFn    | function |
+
+Returns: any
+
+Example:
+```lua
+local strings = {'when', 'the', 'imposter', 'is', 'sus'}
+local testFn = function(str) return #str > 5
+print(table.findValue(strings, testFn)) --> 'imposter'
+```
+
+### `table.findIndex`
+Iterates through a table until a index satisfies the test function.
+The `value` is returned if one of the index satisfies the test function. Otherwise, `nil` is returned.
+
+Parameters:
+parameter | type     |
+----------|----------|
+tbl       | table    |
+testFn    | function |
+
+Returns: any
+
+Example:
+```lua
+local strings = {'when', 'the', 'imposter', 'is', 'sus'}
+local testFn = function(str) return #str > 5
+local index = table.findIndex(strings, testFn)
+print(index) --> 3
+print(strings[index]) --> imposter
+```
+
+### `table.filter`
+Returns a new table containing all elements of the calling table for which provided filtering function returns `true`.
+
+Parameters:
+parameter | type     |
+----------|----------|
+tbl       | table    |
+filterFn  | function |
+
+Returns: table
+
+Example:
+```lua
+local scores = {Paul = 75, John = 70, Walker = 90, Bruce = 70, Clark = 69, Stark = 100, Steve = 85}
+local function filter(score)
+   return score >= 80
+end
+print(table.filter(scores, filter)) --> {Walker = 90, Stark = 100, Steve = 85}
+```
+
+### `table.map`
+Returns a new table containing the results of calling a function on every element in this table.
+
+Parameters:
+parameter | type     |
+----------|----------|
+tbl       | table    |
+mapFn     | function |
+
+Returns: table
+
+Example:
+```lua
+local array = {2, 4, 6, 8, 10}
+local function mapFn(n)
+   return n * 2
+end
+print(table.map(array, mapFn)) --> {4, 8, 12, 16, 20}
+```
+
+### `table.every`
+Iterates through the table and run the test function to to every element to check if it satisfies the check. If all elements satisfies the check, it returns `true`. Otherwise it returns `false`.
+
+Parameters:
+parameter | type     |
+----------|----------|
+tbl       | table    |
+testFn    | function |
+
+Returns: boolean
+
+Example:
+```lua
+local array = {'John', 'Paul', 'Bob', 'Walker', 'Steve', 'Alex'}
+local function strCheck(str)
+   return type(str) == 'string'
+end
+print(table.every(array, strCheck)) --> true
+```
+
+### `table.merge`
+Returns a new table that is the table joined with other table(s).
+
+Parameters:
+parameter | type     |
+----------|----------|
+...tbl    | table    |
+
+Returns: boolean
+
+Example:
+```lua
+local team_A= {'John', 'Paul', 'Bob'}
+local team_B = {'Walker', 'Steve', 'Alex'}
+local all_players = table.merge(team_A, team_B)
+print(all_players) --> {'John', 'Paul', 'Bob', 'Walker', 'Steve', 'Alex'}
+```
+
+### `table.fill`
+Changes all elements in an array-like table to a static value from start index (default: `1`) to an end index (default: `#tbl`). It returns the modified array-like table.
+
+Parameters:
+parameter | type     |
+----------|----------|
+tbl       | table    |
+
+Returns: boolean
+
+Example:
+```lua
+print(table.fill({1, 2, 3, 4, 5, 6}, 0)) --> {0, 0, 0, 0, 0, 0}
+print(table.fill({1, 2, 3, 4, 5, 6}, 6, 1, 3)) --> {1, 6, 6, 4, 5, 6}
+print(table.fill({1, 2, 3, 4, 5, 6}, 69, 2, 5)) --> {1, 69, 69, 69, 69, 6}
 ```
