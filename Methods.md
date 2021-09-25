@@ -321,6 +321,12 @@ parameter | type     |
 tbl       | table    |
 testFn    | function |
 
+testFn parameters:
+parameter | type     | optional
+----------|----------|----------
+value     | any      | 
+key       | any      | ✔️
+
 Returns: any
 
 Example:
@@ -332,13 +338,19 @@ print(table.findValue(strings, testFn)) --> 'imposter'
 
 ### `table.findIndex`
 Iterates through a table until a index satisfies the test function.
-The `value` is returned if one of the index satisfies the test function. Otherwise, `nil` is returned.
+The `key` is returned if one of the index satisfies the test function. Otherwise, `nil` is returned.
 
 Parameters:
 parameter | type     |
 ----------|----------|
 tbl       | table    |
 testFn    | function |
+
+testFn parameters:
+parameter | type     | optional
+----------|----------|----------
+value     | any      | 
+key       | any      | ✔️
 
 Returns: any
 
@@ -360,6 +372,12 @@ parameter | type     |
 tbl       | table    |
 filterFn  | function |
 
+filterFn parameters:
+parameter | type     | optional
+----------|----------|----------
+value     | any      | 
+key       | any      | ✔️
+
 Returns: table
 
 Example:
@@ -380,6 +398,12 @@ parameter | type     |
 tbl       | table    |
 mapFn     | function |
 
+mapFn parameters:
+parameter | type     | optional
+----------|----------|----------
+value     | any      | 
+key       | any      | ✔️
+
 Returns: table
 
 Example:
@@ -399,6 +423,12 @@ parameter | type     |
 ----------|----------|
 tbl       | table    |
 testFn    | function |
+
+testFn parameters:
+parameter | type     | optional
+----------|----------|----------
+value     | any      | 
+key       | any      | ✔️
 
 Returns: boolean
 
