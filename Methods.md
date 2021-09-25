@@ -422,7 +422,7 @@ parameter | type     |
 ----------|----------|
 ...tbl    | table    |
 
-Returns: boolean
+Returns: table
 
 Example:
 ```lua
@@ -440,7 +440,7 @@ parameter | type     |
 ----------|----------|
 tbl       | table    |
 
-Returns: boolean
+Returns: table
 
 Example:
 ```lua
