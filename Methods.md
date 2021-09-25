@@ -475,3 +475,20 @@ print(table.fill({1, 2, 3, 4, 5, 6}, 0)) --> {0, 0, 0, 0, 0, 0}
 print(table.fill({1, 2, 3, 4, 5, 6}, 6, 1, 3)) --> {1, 6, 6, 4, 5, 6}
 print(table.fill({1, 2, 3, 4, 5, 6}, 69, 2, 5)) --> {1, 69, 69, 69, 69, 6}
 ```
+
+### `table.removeDupes`
+Returns a new copy of the original array-like table and removes duplicate elements from the original table.
+
+Parameters:
+parameter | type     |
+----------|----------|
+tbl       | table    |
+
+Returns: table
+
+Example:
+```lua
+local messy_array = {1, 1, 2, 3, 5, 5, 4, 'A', 'A', 'B', 'C', 'A', 'B', 'A'}
+local clean_array = table.removeDupes(messyArray)
+print(clean_array) --> {1, 2, 3, 4, 5, 'A', 'B', 'C'}
+```
