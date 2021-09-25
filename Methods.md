@@ -490,5 +490,5 @@ Example:
 ```lua
 local messy_array = {1, 1, 2, 3, 5, 5, 4, 'A', 'A', 'B', 'C', 'A', 'B', 'A'}
 local clean_array = table.removeDupes(messyArray)
-print(clean_array) --> {1, 2, 3, 4, 5, 'A', 'B', 'C'}
+print(clean_array) --> {1, 2, 3, 5, 4, 'A', 'B', 'C'}
 ```
