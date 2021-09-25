@@ -1,6 +1,3 @@
-## Notes
-Keep in mind that this wiki is W.I.P. (Work In Progress), meaning not all additional methods documented in this page at the moment.
-
 ### `table.count`
 Returns the total number of the element in a table.
 
