@@ -477,7 +477,7 @@ print(table.fill({1, 2, 3, 4, 5, 6}, 69, 2, 5)) --> {1, 69, 69, 69, 69, 6}
 ```
 
 ### `table.removeDupes`
-Returns a new copy of the original array-like table and removes duplicate elements from the original table.
+Returns a new copy of the original array-like table and removes duplicate elements that exists on that table.
 
 Parameters:
 parameter | type     |
