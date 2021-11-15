@@ -121,7 +121,7 @@ print(table.isDictionary({something = 'Astley'})) --> true
 ### `table.copy`
 Returns a new copy of the table, one layer deep.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
