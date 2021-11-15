@@ -1,14 +1,14 @@
 ### `table.count`
 Returns the total number of the element in a table.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: number
 
-Example:
+#### Example
 ```lua
 print(table.count({'bunch', 'of', 'strings'})) --> 3
 ```
@@ -16,14 +16,14 @@ print(table.count({'bunch', 'of', 'strings'})) --> 3
 ### `table.deepCount`
 Returns the total number of the element in a table recursively.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: number
 
-Example:
+#### Example
 ```lua
 print(table.deepCount({'bunch', 'of', 'string', {'and', 'even', 'more', 'string'}})) --> 7
 ```
@@ -31,7 +31,7 @@ print(table.deepCount({'bunch', 'of', 'string', {'and', 'even', 'more', 'string'
 ### `table.includes`
 Determines whether the table contains the passed `value`, returning `true` or `false` as appropriate.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
@@ -39,7 +39,7 @@ value     | any
 
 Returns: boolean
 
-Example:
+#### Example
 ```lua
 print(table.includes({'Bob', 'Jeff', 'Andrew'}, 'Andrew')) --> true
 ```
@@ -47,7 +47,7 @@ print(table.includes({'Bob', 'Jeff', 'Andrew'}, 'Andrew')) --> true
 ### `table.has`
 Determines if the table has `index` on it, returning `true` or `false` as appropriate.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
@@ -55,7 +55,7 @@ index     | any
 
 Returns: boolean
 
-Example:
+#### Example
 ```lua
 local t = {
     data = {
@@ -72,14 +72,14 @@ print(table.has(t, 'data')) --> true
 ### `table.isEmpty`
 Determines if the table is not empty. Returns `true` or `false`, as appropriate.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: boolean
 
-Example:
+#### Example
 ```lua
 print(table.isEmpty({})) --> true
 print(table.isEmpty({2, 3, 0, 1})) --> false
@@ -88,14 +88,14 @@ print(table.isEmpty({2, 3, 0, 1})) --> false
 ### `table.isArray`
 Determines if the table is a array-like table.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: boolean
 
-Example:
+#### Example
 ```lua
 print(table.isArray({1, 2, 3})) --> true
 print(table.isArray({something = 'Rick'})) --> false
@@ -105,14 +105,14 @@ print(table.isArray({something = 'Rick'})) --> false
 Determines if the table is a dictionary-like table.
 A dictionary is defined as a table containing keys that are not positive integers. (e.g. `{ [19] = 'random text', debug = true }`)
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: boolean
 
-Example:
+#### Example
 ```lua
 print(table.isDictionary({1, 9, 8, 7})) --> false
 print(table.isDictionary({something = 'Astley'})) --> true
@@ -128,7 +128,7 @@ tbl       | table
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 local original = {'Itadori Yuuji', 'Nobara Kugisaki'}
 local duplicate = table.copy(original)
@@ -139,14 +139,14 @@ print(duplicate) --> {'Itadori Yuuji', 'Nobara Kugisaki', 'Ryomen Sukuna'}
 ### `table.deepCopy`
 Returns a copy of table, recursively. If a table is encountered, it is recursively deep-copied. Metatables are not copied.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 local data = {
     Cash = 69,
@@ -167,14 +167,14 @@ print(duplicate) --> { Cash = 100, Gems = 500, Inventory = { 'very cool item #1'
 ### `table.reverse`
 Reverses the element of an array-like table in place.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: nil
 
-Example:
+#### Example
 ```lua
 local array = {1, 2, 3, 4, 5}
 table.reverse(array)
@@ -184,14 +184,14 @@ print(array) --> {5, 4, 3, 2, 1}
 ### `table.reversed`
 Returns a copy of an array-like table with its element in reverse order. The original remains unchanged.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: nil
 
-Example:
+#### Example
 ```lua
 local array = {1, 2, 3, 4, 5}
 local reversed = table.reversed(array)
@@ -201,14 +201,14 @@ print(reversed) --> {5, 4, 3, 2, 1}
 ### `table.keys`
 Returns a new array-like table where all of its values are the keys of the original table.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 local dict = {
     Player1 = {10, 300, 40},
@@ -220,14 +220,14 @@ print(table.keys(dict)) --> {'Player1', 'Player2'}
 ### `table.values`
 Returns a new array-like table where all of its values are the values of the original table.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 local dict = {
     Player1 = {10, 300, 40},
@@ -239,14 +239,14 @@ print(table.values(dict)) --> {{10, 300, 40}, {50, 1000, 30}}
 ### `table.randomIpair`
 Returns a random (index, value) pair from an array-like table.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: number, any
 
-Example:
+#### Example
 ```lua
 local array = {'Samsung', 'ASUS', 'Lenovo', 'HP'}
 print(table.randomIpair(array)) --> 2    ASUS
@@ -255,14 +255,14 @@ print(table.randomIpair(array)) --> 2    ASUS
 ### `table.randomPair`
 Returns a random (key, value) pair from a table.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: any, any
 
-Example:
+#### Example
 ```lua
 local dict = {
     Player1 = 'John Wick',
@@ -276,14 +276,14 @@ print(table.randomPair(array)) --> Player3    Peter Griffin
 ### `table.sorted`
 Returns a copy of an array-like table sorted using Lua's `table.sort`.
 
-Parameters:
+#### Parameters
 parameter | type
 ----------|-----
 tbl       | table
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 local rates = {1, 3, 2, 6, 4, 5, 7, 5, 3}
 local sorted = table.sorted(rates, function(a, b) return a < b end)
@@ -294,7 +294,7 @@ print(sorted) --> {1, 2, 3, 3, 4, 5, 5, 6, 7}
 Returns a new array-table that is a slice of the original, defined by the start and stop bounds and the step size.
 Default start, stop, and step values are 1, #tbl, and 1 respectively.
 
-Parameters:
+#### Parameters
 parameter | type   | optional
 ----------|--------|----------
 tbl       | table  |
@@ -304,7 +304,7 @@ step      | number | ✔️
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 local strings = {'when', 'the', 'imposter', 'is', 'sus'}
 local duplicate = table.slice(strings, 1, 5, 2)
@@ -315,13 +315,13 @@ print(duplicate) --> {'when', 'imposter', 'sus'}
 Iterates through a table until a value satisfies the test function.
 The `value` is returned if one of the value satisfies the test function. Otherwise, `nil` is returned.
 
-Parameters:
+#### Parameters
 parameter | type     |
 ----------|----------|
 tbl       | table    |
 testFn    | function |
 
-testFn parameters:
+#### testFn parameters
 parameter | type     | optional
 ----------|----------|----------
 value     | any      | 
@@ -329,7 +329,7 @@ key       | any      | ✔️
 
 Returns: any
 
-Example:
+#### Example
 ```lua
 local strings = {'when', 'the', 'imposter', 'is', 'sus'}
 local testFn = function(str) return #str > 5
@@ -340,13 +340,13 @@ print(table.findValue(strings, testFn)) --> 'imposter'
 Iterates through a table until a index satisfies the test function.
 The `key` is returned if one of the index satisfies the test function. Otherwise, `nil` is returned.
 
-Parameters:
+#### Parameters
 parameter | type     |
 ----------|----------|
 tbl       | table    |
 testFn    | function |
 
-testFn parameters:
+#### testFn parameters
 parameter | type     | optional
 ----------|----------|----------
 value     | any      | 
@@ -354,7 +354,7 @@ key       | any      | ✔️
 
 Returns: any
 
-Example:
+#### Example
 ```lua
 local strings = {'when', 'the', 'imposter', 'is', 'sus'}
 local testFn = function(str) return #str > 5
@@ -366,13 +366,13 @@ print(strings[index]) --> imposter
 ### `table.filter`
 Returns a new table containing all elements of the calling table for which provided filtering function returns `true`.
 
-Parameters:
+#### Parameters
 parameter | type     |
 ----------|----------|
 tbl       | table    |
 filterFn  | function |
 
-filterFn parameters:
+#### filterFn parameters
 parameter | type     | optional
 ----------|----------|----------
 value     | any      | 
@@ -380,7 +380,7 @@ key       | any      | ✔️
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 local scores = {Paul = 75, John = 70, Walker = 90, Bruce = 70, Clark = 69, Stark = 100, Steve = 85}
 local function filter(score)
@@ -392,13 +392,13 @@ print(table.filter(scores, filter)) --> {Walker = 90, Stark = 100, Steve = 85}
 ### `table.map`
 Returns a new table containing the results of calling a function on every element in this table.
 
-Parameters:
+#### Parameters
 parameter | type     |
 ----------|----------|
 tbl       | table    |
 mapFn     | function |
 
-mapFn parameters:
+#### mapFn parameters
 parameter | type     | optional
 ----------|----------|----------
 value     | any      | 
@@ -406,7 +406,7 @@ key       | any      | ✔️
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 local array = {2, 4, 6, 8, 10}
 local function mapFn(n)
@@ -418,13 +418,13 @@ print(table.map(array, mapFn)) --> {4, 8, 12, 16, 20}
 ### `table.every`
 Iterates through the table and run the test function to to every element to check if it satisfies the check. If all elements satisfies the check, it returns `true`. Otherwise it returns `false`.
 
-Parameters:
+#### Parameters
 parameter | type     |
 ----------|----------|
 tbl       | table    |
 testFn    | function |
 
-testFn parameters:
+#### testFn parameters
 parameter | type     | optional
 ----------|----------|----------
 value     | any      | 
@@ -432,7 +432,7 @@ key       | any      | ✔️
 
 Returns: boolean
 
-Example:
+#### Example
 ```lua
 local array = {'John', 'Paul', 'Bob', 'Walker', 'Steve', 'Alex'}
 local function strCheck(str)
@@ -444,14 +444,14 @@ print(table.every(array, strCheck)) --> true
 ### `table.merge`
 Returns a new table that is the table joined with other table(s).
 
-Parameters:
+#### Parameters
 parameter | type     |
 ----------|----------|
 ...tbl    | table    |
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 local team_A= {'John', 'Paul', 'Bob'}
 local team_B = {'Walker', 'Steve', 'Alex'}
@@ -462,14 +462,14 @@ print(all_players) --> {'John', 'Paul', 'Bob', 'Walker', 'Steve', 'Alex'}
 ### `table.fill`
 Changes all elements in an array-like table to a static value from start index (default: `1`) to an end index (default: `#tbl`). It returns the modified array-like table.
 
-Parameters:
+#### Parameters
 parameter | type     |
 ----------|----------|
 tbl       | table    |
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 print(table.fill({1, 2, 3, 4, 5, 6}, 0)) --> {0, 0, 0, 0, 0, 0}
 print(table.fill({1, 2, 3, 4, 5, 6}, 6, 1, 3)) --> {1, 6, 6, 4, 5, 6}
@@ -479,14 +479,14 @@ print(table.fill({1, 2, 3, 4, 5, 6}, 69, 2, 5)) --> {1, 69, 69, 69, 69, 6}
 ### `table.removeDupes`
 Returns a new copy of the original array-like table and removes duplicate elements that exists on that table.
 
-Parameters:
+#### Parameters
 parameter | type     |
 ----------|----------|
 tbl       | table    |
 
 Returns: table
 
-Example:
+#### Example
 ```lua
 local messy_array = {1, 1, 2, 3, 5, 5, 4, 'A', 'A', 'B', 'C', 'A', 'B', 'A'}
 local clean_array = table.removeDupes(messyArray)
